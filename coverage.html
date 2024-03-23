@@ -1,0 +1,1446 @@
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<title>client: Go Coverage Report</title>
+		<style>
+			body {
+				background: black;
+				color: rgb(80, 80, 80);
+			}
+			body, pre, #legend span {
+				font-family: Menlo, monospace;
+				font-weight: bold;
+			}
+			#topbar {
+				background: black;
+				position: fixed;
+				top: 0; left: 0; right: 0;
+				height: 42px;
+				border-bottom: 1px solid rgb(80, 80, 80);
+			}
+			#content {
+				margin-top: 50px;
+			}
+			#nav, #legend {
+				float: left;
+				margin-left: 10px;
+			}
+			#legend {
+				margin-top: 12px;
+			}
+			#nav {
+				margin-top: 10px;
+			}
+			#legend span {
+				margin: 0 5px;
+			}
+			.cov0 { color: rgb(192, 0, 0) }
+.cov1 { color: rgb(128, 128, 128) }
+.cov2 { color: rgb(116, 140, 131) }
+.cov3 { color: rgb(104, 152, 134) }
+.cov4 { color: rgb(92, 164, 137) }
+.cov5 { color: rgb(80, 176, 140) }
+.cov6 { color: rgb(68, 188, 143) }
+.cov7 { color: rgb(56, 200, 146) }
+.cov8 { color: rgb(44, 212, 149) }
+.cov9 { color: rgb(32, 224, 152) }
+.cov10 { color: rgb(20, 236, 155) }
+
+		</style>
+	</head>
+	<body>
+		<div id="topbar">
+			<div id="nav">
+				<select id="files">
+				
+				<option value="file0">github.com/syurchen93/api-football-client/client/client.go (88.6%)</option>
+				
+				<option value="file1">github.com/syurchen93/api-football-client/common/fixture_status.go (0.0%)</option>
+				
+				<option value="file2">github.com/syurchen93/api-football-client/common/statistics.go (0.0%)</option>
+				
+				<option value="file3">github.com/syurchen93/api-football-client/parser/player_map_parser.go (80.8%)</option>
+				
+				<option value="file4">github.com/syurchen93/api-football-client/request/fixture/event.go (100.0%)</option>
+				
+				<option value="file5">github.com/syurchen93/api-football-client/request/fixture/fixture.go (100.0%)</option>
+				
+				<option value="file6">github.com/syurchen93/api-football-client/request/fixture/head-to-head.go (100.0%)</option>
+				
+				<option value="file7">github.com/syurchen93/api-football-client/request/fixture/lineup.go (100.0%)</option>
+				
+				<option value="file8">github.com/syurchen93/api-football-client/request/fixture/predictions.go (100.0%)</option>
+				
+				<option value="file9">github.com/syurchen93/api-football-client/request/fixture/round.go (100.0%)</option>
+				
+				<option value="file10">github.com/syurchen93/api-football-client/request/fixture/statistics.go (100.0%)</option>
+				
+				<option value="file11">github.com/syurchen93/api-football-client/request/league/country.go (100.0%)</option>
+				
+				<option value="file12">github.com/syurchen93/api-football-client/request/league/league.go (100.0%)</option>
+				
+				<option value="file13">github.com/syurchen93/api-football-client/request/league/season.go (100.0%)</option>
+				
+				<option value="file14">github.com/syurchen93/api-football-client/request/misc/coach.go (100.0%)</option>
+				
+				<option value="file15">github.com/syurchen93/api-football-client/request/misc/injuries.go (100.0%)</option>
+				
+				<option value="file16">github.com/syurchen93/api-football-client/request/misc/sidelined.go (100.0%)</option>
+				
+				<option value="file17">github.com/syurchen93/api-football-client/request/misc/timezone.go (100.0%)</option>
+				
+				<option value="file18">github.com/syurchen93/api-football-client/request/misc/transfer.go (100.0%)</option>
+				
+				<option value="file19">github.com/syurchen93/api-football-client/request/misc/trophies.go (100.0%)</option>
+				
+				<option value="file20">github.com/syurchen93/api-football-client/request/misc/venue.go (100.0%)</option>
+				
+				<option value="file21">github.com/syurchen93/api-football-client/request/player/player.go (100.0%)</option>
+				
+				<option value="file22">github.com/syurchen93/api-football-client/request/player/season.go (100.0%)</option>
+				
+				<option value="file23">github.com/syurchen93/api-football-client/request/player/squad.go (100.0%)</option>
+				
+				<option value="file24">github.com/syurchen93/api-football-client/request/player/top_asists.go (100.0%)</option>
+				
+				<option value="file25">github.com/syurchen93/api-football-client/request/player/top_red_cards.go (100.0%)</option>
+				
+				<option value="file26">github.com/syurchen93/api-football-client/request/player/top_scorer.go (100.0%)</option>
+				
+				<option value="file27">github.com/syurchen93/api-football-client/request/player/top_yellow_cards.go (100.0%)</option>
+				
+				<option value="file28">github.com/syurchen93/api-football-client/request/standings/stangings.go (100.0%)</option>
+				
+				<option value="file29">github.com/syurchen93/api-football-client/request/team/country.go (100.0%)</option>
+				
+				<option value="file30">github.com/syurchen93/api-football-client/request/team/information.go (100.0%)</option>
+				
+				<option value="file31">github.com/syurchen93/api-football-client/request/team/season.go (100.0%)</option>
+				
+				<option value="file32">github.com/syurchen93/api-football-client/request/team/stats.go (100.0%)</option>
+				
+				<option value="file33">github.com/syurchen93/api-football-client/response/fixtures/event.go (0.0%)</option>
+				
+				</select>
+			</div>
+			<div id="legend">
+				<span>not tracked</span>
+			
+				<span class="cov0">not covered</span>
+				<span class="cov8">covered</span>
+			
+			</div>
+		</div>
+		<div id="content">
+		
+		<pre class="file" id="file0" style="display: none">package client
+
+import (
+        "encoding/json"
+        "fmt"
+        "io"
+        "net/http"
+        "net/url"
+
+        "context"
+        "reflect"
+        "regexp"
+        "strconv"
+        "strings"
+        "time"
+
+        "github.com/martinlindhe/unit"
+        "github.com/syurchen93/api-football-client/common"
+        "github.com/syurchen93/api-football-client/request"
+        "github.com/syurchen93/api-football-client/request/fixture"
+        "github.com/syurchen93/api-football-client/response"
+        "github.com/syurchen93/api-football-client/response/fixtures"
+        "github.com/syurchen93/api-football-client/response/leagues"
+        "github.com/syurchen93/api-football-client/response/misc"
+
+        "github.com/syurchen93/api-football-client/parser"
+
+        "github.com/go-playground/validator/v10"
+        "github.com/mitchellh/mapstructure"
+        "golang.org/x/time/rate"
+)
+
+var baseURL = "https://v3.football.api-sports.io/"
+var apiHost = "v3.football.api-sports.io"
+var validate *validator.Validate
+var timeFormatShort = "2006-01-02"
+
+type RateLimiterSettings struct {
+        Disabled     bool
+        RequestCount int
+        Seconds      int
+}
+
+type Client struct {
+        apiKey      string
+        baseURL     string
+        apiHost     string
+        httpClient  *http.Client
+        rateLimiter *rate.Limiter
+}
+
+func NewClient(apiKey string, rls RateLimiterSettings) *Client <span class="cov8" title="1">{
+        var rateLimiter *rate.Limiter
+        validate = validator.New(validator.WithRequiredStructEnabled())
+        if !rls.Disabled </span><span class="cov8" title="1">{
+                if rls.RequestCount == 0 </span><span class="cov8" title="1">{
+                        rls.RequestCount = 10
+                }</span>
+                <span class="cov8" title="1">if rls.Seconds == 0 </span><span class="cov8" title="1">{
+                        rls.Seconds = 60
+                }</span>
+
+                <span class="cov8" title="1">rl := rate.Every(time.Duration(rls.Seconds) * time.Second)
+                rateLimiter = rate.NewLimiter(rl, rls.RequestCount)</span>
+        }
+
+        <span class="cov8" title="1">return &amp;Client{
+                apiKey:      apiKey,
+                baseURL:     baseURL,
+                apiHost:     apiHost,
+                httpClient:  &amp;http.Client{},
+                rateLimiter: rateLimiter,
+        }</span>
+}
+
+func (c *Client) SetBaseURL(baseURL string) <span class="cov8" title="1">{
+        c.baseURL = baseURL
+}</span>
+
+func (c *Client) SetApiHost(apiHost string) <span class="cov8" title="1">{
+        c.apiHost = apiHost
+}</span>
+
+func (c *Client) DoRequest(requestStruct request.RequestInterface) ([]response.ResponseInterface, error) <span class="cov8" title="1">{
+        err := validate.Struct(requestStruct)
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, err
+        }</span>
+
+        <span class="cov8" title="1">requestUrlWithParams, err := c.prepareUrlWithParams(requestStruct)
+
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, err
+        }</span>
+
+        <span class="cov8" title="1">c.applyRateLimit()
+
+        httpRequest, err := http.NewRequest(
+                "GET",
+                requestUrlWithParams,
+                nil,
+        )
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, err
+        }</span>
+        <span class="cov8" title="1">httpRequest.Header.Add("x-rapidapi-host", c.apiHost)
+        httpRequest.Header.Add("x-rapidapi-key", c.apiKey)
+
+        httpResponse, err := c.httpClient.Do(httpRequest)
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, err
+        }</span>
+        <span class="cov8" title="1">if httpResponse.StatusCode != 200 </span><span class="cov0" title="0">{
+                return nil, fmt.Errorf("request failed with status code: %d", httpResponse.StatusCode)
+        }</span>
+
+        <span class="cov8" title="1">defer httpResponse.Body.Close()
+        responseBody, err := io.ReadAll(httpResponse.Body)
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, err
+        }</span>
+
+        <span class="cov8" title="1">return mapResponseToCorrectStruct(responseBody, requestStruct)</span>
+}
+
+func (c *Client) applyRateLimit() <span class="cov8" title="1">{
+        if c.rateLimiter != nil </span><span class="cov8" title="1">{
+                ctx := context.Background()
+                _ = c.rateLimiter.Wait(ctx)
+        }</span>
+}
+
+func (c Client) prepareUrlWithParams(requestStruct request.RequestInterface) (string, error) <span class="cov8" title="1">{
+        urlStruct, err := url.Parse(c.baseURL + requestStruct.GetEndpoint())
+        curQuery := urlStruct.Query()
+
+        if err != nil </span><span class="cov0" title="0">{
+                return "", err
+        }</span>
+
+        <span class="cov8" title="1">var queryToAddTemp map[string]interface{}
+
+        err = Decode(requestStruct, &amp;queryToAddTemp)
+        if err != nil </span><span class="cov0" title="0">{
+                return "", err
+        }</span>
+        <span class="cov8" title="1">queryToAdd := stringifyMapContent(queryToAddTemp)
+
+        for key, value := range queryToAdd </span><span class="cov8" title="1">{
+                if value != "" </span><span class="cov8" title="1">{
+                        curQuery.Add(key, value)
+                }</span>
+        }
+
+        <span class="cov8" title="1">urlStruct.RawQuery = curQuery.Encode()
+
+        return urlStruct.String(), nil</span>
+}
+
+func mapResponseToCorrectStruct(
+        responseBody []byte,
+        requestStruct request.RequestInterface,
+) ([]response.ResponseInterface, error) <span class="cov8" title="1">{
+        responseStruct := response.Response{}
+
+        jsonErr := json.Unmarshal(responseBody, &amp;responseStruct)
+
+        if jsonErr != nil </span><span class="cov0" title="0">{
+                return nil, jsonErr
+        }</span>
+
+        <span class="cov8" title="1">switch responseStruct.Errors.(type) </span>{
+        case []interface{}:<span class="cov8" title="1"></span>
+        case map[string]interface{}:<span class="cov8" title="1">
+                if len(responseStruct.Errors.(map[string]interface{})) &gt; 0 </span><span class="cov8" title="1">{
+                        return nil, fmt.Errorf("API returned errors: %v", responseStruct.Errors)
+                }</span>
+        }
+
+        <span class="cov8" title="1">var responseMap []interface{}
+        switch responseStruct.ResponseMap.(type) </span>{
+        case []interface{}:<span class="cov8" title="1">
+                responseMap = responseStruct.ResponseMap.([]interface{})</span>
+        case interface{}:<span class="cov8" title="1">
+                responseMap = append(responseMap, responseStruct.ResponseMap)</span>
+        }
+
+        <span class="cov8" title="1">endResponses := make([]response.ResponseInterface, 0)
+        responseChan := make(chan response.ResponseInterface)
+        errorChan := make(chan error)
+
+        for _, responseMap := range responseMap </span><span class="cov8" title="1">{
+                go func(rm interface{}) </span><span class="cov8" title="1">{
+                        emptyResponseStruct := requestStruct.GetResponseStruct()
+                        err := Decode(rm, &amp;emptyResponseStruct)
+                        if err != nil </span><span class="cov0" title="0">{
+                                errorChan &lt;- err
+                        }</span> else<span class="cov8" title="1"> {
+                                responseChan &lt;- emptyResponseStruct
+                        }</span>
+                }(responseMap)
+        }
+
+        <span class="cov8" title="1">for range responseMap </span><span class="cov8" title="1">{
+                select </span>{
+                case response := &lt;-responseChan:<span class="cov8" title="1">
+                        endResponses = append(endResponses, response)</span>
+                case err := &lt;-errorChan:<span class="cov0" title="0">
+                        return nil, err</span>
+                }
+        }
+
+        <span class="cov8" title="1">return endResponses, nil</span>
+}
+
+func Decode(input interface{}, result interface{}) error <span class="cov8" title="1">{
+        decoder, err := mapstructure.NewDecoder(&amp;mapstructure.DecoderConfig{
+                Metadata: nil,
+                DecodeHook: mapstructure.ComposeDecodeHookFunc(
+                        ToTimeHookFunc(),
+                ),
+                Result:           result,
+                WeaklyTypedInput: true,
+        })
+        if err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+
+        <span class="cov8" title="1">if err := decoder.Decode(input); err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+        <span class="cov8" title="1">return err</span>
+}
+
+func ToTimeHookFunc() mapstructure.DecodeHookFunc <span class="cov8" title="1">{
+        return func(
+                f reflect.Type,
+                t reflect.Type,
+                data interface{}) (interface{}, error) </span><span class="cov8" title="1">{
+
+                if f.Kind() == reflect.String &amp;&amp; t.Kind() == reflect.Float32 </span><span class="cov8" title="1">{
+                        re := regexp.MustCompile("[^0-9.]+")
+                        cleanedString := re.ReplaceAllString(data.(string), "")
+                        return strconv.ParseFloat(cleanedString, 32)
+                }</span>
+
+                <span class="cov8" title="1">if f.Kind() == reflect.String &amp;&amp; t.Kind() == reflect.Int </span><span class="cov8" title="1">{
+                        return parseInt(data)
+                }</span>
+
+                <span class="cov8" title="1">if f.Kind() == reflect.String &amp;&amp; t.String() == "unit.Mass" </span><span class="cov8" title="1">{
+                        intValue, _ := parseInt(data)
+                        return unit.Mass(intValue), nil
+                }</span>
+
+                <span class="cov8" title="1">if f.Kind() == reflect.String &amp;&amp; t.String() == "unit.Length" </span><span class="cov8" title="1">{
+                        intValue, _ := parseInt(data)
+                        return unit.Length(intValue), nil
+                }</span>
+
+                <span class="cov8" title="1">if t == reflect.TypeOf(fixtures.Lineup{}) </span><span class="cov8" title="1">{
+                        dataMap := data.(map[string]interface{})
+                        formation := dataMap["formation"]
+                        dataMap["formation"] = parser.ParseFormationStringIntoMap(formation.(string))
+                        if dataMap["startXI"] != nil </span><span class="cov8" title="1">{
+                                dataMap["startXI"] = preparePlayerMap(dataMap["startXI"])
+                        }</span>
+                        <span class="cov8" title="1">if dataMap["substitutes"] != nil </span><span class="cov8" title="1">{
+                                dataMap["substitutes"] = preparePlayerMap(dataMap["substitutes"])
+                        }</span>
+                }
+                <span class="cov8" title="1">if t == reflect.TypeOf(fixtures.TeamPlayerStats{}) </span><span class="cov8" title="1">{
+                        dataMap := data.(map[string]interface{})
+                        if dataMap["statistics"] != nil </span><span class="cov8" title="1">{
+                                dataMap["statistics"] = dataMap["statistics"].([]interface{})[0]
+                        }</span>
+                }
+
+                <span class="cov8" title="1">if t == reflect.TypeOf(leagues.SeasonYear{}) </span><span class="cov8" title="1">{
+                        return leagues.SeasonYear{Year: int(data.(float64))}, nil
+                }</span>
+                <span class="cov8" title="1">if t == reflect.TypeOf(misc.Timezone{}) </span><span class="cov8" title="1">{
+                        return misc.Timezone{Value: data.(string)}, nil
+                }</span>
+                <span class="cov8" title="1">if t == reflect.TypeOf(fixtures.Round{}) </span><span class="cov8" title="1">{
+                        return fixtures.Round{Name: data.(string)}, nil
+                }</span>
+
+                <span class="cov8" title="1">if t == reflect.TypeOf(time.Time{}) </span><span class="cov8" title="1">{
+                        switch f.Kind() </span>{
+                        case reflect.String:<span class="cov8" title="1">
+                                if strings.Contains(data.(string), "T") </span><span class="cov8" title="1">{
+                                        return time.Parse(time.RFC3339, data.(string))
+                                }</span> else<span class="cov8" title="1"> {
+                                        return time.Parse(timeFormatShort, data.(string))
+                                }</span>
+                        case reflect.Float64:<span class="cov0" title="0">
+                                return time.Unix(0, int64(data.(float64))*int64(time.Millisecond)), nil</span>
+                        case reflect.Int64:<span class="cov0" title="0">
+                                return time.Unix(0, data.(int64)*int64(time.Millisecond)), nil</span>
+                        default:<span class="cov0" title="0">
+                                return data, nil</span>
+                        }
+                }
+                <span class="cov8" title="1">if f.String() == "string" &amp;&amp; t.String() == "int" &amp;&amp; strings.Contains(data.(string), "%") </span><span class="cov0" title="0">{
+                        return strconv.ParseInt(strings.TrimSuffix(data.(string), "%"), 10, 64)
+                }</span>
+
+                <span class="cov8" title="1">if f.String() == "*time.Time" </span><span class="cov8" title="1">{
+                        return map[string]time.Time{
+                                "date": *data.(*time.Time),
+                        }, nil
+                }</span>
+                <span class="cov8" title="1">if t == reflect.TypeOf(fixtures.Status{}) </span><span class="cov8" title="1">{
+                        elapsed := data.(map[string]interface{})["elapsed"]
+                        if nil != elapsed </span><span class="cov8" title="1">{
+                                elapsed = int(elapsed.(float64))
+                        }</span> else<span class="cov8" title="1"> {
+                                elapsed = 0
+                        }</span>
+                        <span class="cov8" title="1">return fixtures.Status{
+                                Long:    data.(map[string]interface{})["long"].(string),
+                                Value:   common.FixtureStatus(data.(map[string]interface{})["short"].(string)),
+                                Elapsed: elapsed.(int),
+                        }, nil</span>
+                }
+
+                <span class="cov8" title="1">return data, nil</span>
+        }
+}
+
+func stringifyMapContent(mapData map[string]interface{}) map[string]string <span class="cov8" title="1">{
+        stringifiedMap := make(map[string]string)
+
+        for key, value := range mapData </span><span class="cov8" title="1">{
+                var stringValue string
+                switch value := value.(type) </span>{
+                case bool:<span class="cov8" title="1">
+                        stringValue = boolToString(value)</span>
+                case string:<span class="cov8" title="1">
+                        stringValue = value</span>
+                case common.StatsType:<span class="cov8" title="1">
+                        stringValue = string(value)</span>
+                case common.EventType:<span class="cov8" title="1">
+                        stringValue = string(value)</span>
+                case fixture.LineupType:<span class="cov8" title="1">
+                        stringValue = string(value)</span>
+                case int:<span class="cov8" title="1">
+                        stringValue = fmt.Sprintf("%d", value)</span>
+                case time.Time:<span class="cov0" title="0">
+                        stringValue = value.Format(timeFormatShort)</span>
+                case []common.FixtureStatus:<span class="cov8" title="1">
+                        statusStrings := make([]string, len(value))
+                        for i, status := range value </span><span class="cov8" title="1">{
+                                statusStrings[i] = fmt.Sprintf("%v", status)
+                        }</span>
+                        <span class="cov8" title="1">stringValue = strings.Join(statusStrings, "-")</span>
+                case []int:<span class="cov8" title="1">
+                        statusStrings := make([]string, len(value))
+                        for i, status := range value </span><span class="cov8" title="1">{
+                                statusStrings[i] = fmt.Sprintf("%v", status)
+                        }</span>
+                        <span class="cov8" title="1">stringValue = strings.Join(statusStrings, "-")</span>
+                case map[string]interface{}:<span class="cov8" title="1">
+                        dateValue, ok := value["date"]
+                        if ok &amp;&amp; !dateValue.(time.Time).IsZero() </span><span class="cov8" title="1">{
+                                stringValue = dateValue.(time.Time).Format(timeFormatShort)
+                        }</span>
+                }
+
+                <span class="cov8" title="1">stringifiedMap[key] = stringValue</span>
+        }
+
+        <span class="cov8" title="1">return stringifiedMap</span>
+}
+
+func boolToString(b bool) string <span class="cov8" title="1">{
+        if b </span><span class="cov8" title="1">{
+                return "true"
+        }</span>
+        <span class="cov8" title="1">return "false"</span>
+}
+
+func preparePlayerMap(players interface{}) interface{} <span class="cov8" title="1">{
+        playerSlice := make([]interface{}, 0)
+
+        for _, player := range players.([]interface{}) </span><span class="cov8" title="1">{
+                playerMap := player.(map[string]interface{})
+                fixedPlayerMap := playerMap["player"].(map[string]interface{})
+                grid := fixedPlayerMap["grid"]
+                if grid != nil </span><span class="cov8" title="1">{
+                        fixedPlayerMap["grid"] = prepareGrid(fixedPlayerMap["grid"].(string))
+                }</span>
+
+                <span class="cov8" title="1">playerSlice = append(playerSlice, fixedPlayerMap)</span>
+        }
+
+        <span class="cov8" title="1">return playerSlice</span>
+}
+
+func prepareGrid(gridString string) map[string]interface{} <span class="cov8" title="1">{
+        gridMap := make(map[string]interface{})
+
+        if gridString == "" </span><span class="cov0" title="0">{
+                return gridMap
+        }</span>
+
+        <span class="cov8" title="1">gridSlice := strings.Split(gridString, ":")
+        if len(gridSlice) != 2 </span><span class="cov0" title="0">{
+                return gridMap
+        }</span>
+        <span class="cov8" title="1">gridMap["row"] = gridSlice[0]
+        gridMap["column"] = gridSlice[1]
+
+        return gridMap</span>
+}
+
+func parseInt(data interface{}) (int, error) <span class="cov8" title="1">{
+        re := regexp.MustCompile("[^0-9]+")
+        cleanedString := re.ReplaceAllString(data.(string), "")
+        parsedInt, err := strconv.Atoi(cleanedString)
+        if err != nil </span><span class="cov0" title="0">{
+                return 0, err
+        }</span>
+
+        <span class="cov8" title="1">return parsedInt, nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file1" style="display: none">package common
+
+type FixtureStatus string
+
+const (
+        TimeToBeDefined      FixtureStatus = "TBD"
+        NotStarted           FixtureStatus = "NS"
+        FirstHalf            FixtureStatus = "1H"
+        Halftime             FixtureStatus = "HT"
+        SecondHalf           FixtureStatus = "2H"
+        ExtraTime            FixtureStatus = "ET"
+        BreakTime            FixtureStatus = "BT"
+        Penalty              FixtureStatus = "P"
+        Suspended            FixtureStatus = "SUSP"
+        Interrupted          FixtureStatus = "INT"
+        Finished             FixtureStatus = "FT"
+        FinishedAfterExtra   FixtureStatus = "AET"
+        FinishedAfterPenalty FixtureStatus = "PEN"
+        Postponed            FixtureStatus = "PST"
+        Cancelled            FixtureStatus = "CANC"
+        Abandoned            FixtureStatus = "ABD"
+        TechnicalLoss        FixtureStatus = "AWD"
+        WalkOver             FixtureStatus = "WO"
+        InProgress           FixtureStatus = "LIVE"
+)
+
+func (fs FixtureStatus) IsLive() bool <span class="cov0" title="0">{
+        return fs == InProgress || fs == FirstHalf ||
+                fs == SecondHalf || fs == ExtraTime || fs == Penalty
+}</span>
+
+func (fs FixtureStatus) IsFinished() bool <span class="cov0" title="0">{
+        return fs == Finished ||
+                fs == FinishedAfterExtra ||
+                fs == FinishedAfterPenalty ||
+                fs == TechnicalLoss || fs == WalkOver ||
+                fs == Cancelled
+}</span>
+
+func (fs FixtureStatus) IsInFuture() bool <span class="cov0" title="0">{
+        return fs == NotStarted || fs == TimeToBeDefined
+}</span>
+</pre>
+		
+		<pre class="file" id="file2" style="display: none">package common
+
+type StatsType string
+
+const (
+        ShotsOnGoal      StatsType = "Shots on Goal"
+        ShotsOffGoal     StatsType = "Shots off Goal"
+        ShotsInsideBox   StatsType = "Shots insidebox"
+        ShotsOutsideBox  StatsType = "Shots outsidebox"
+        TotalShots       StatsType = "Total Shots"
+        BlockedShots     StatsType = "Blocked Shots"
+        Fouls            StatsType = "Fouls"
+        CornerKicks      StatsType = "Corner Kicks"
+        Offsides         StatsType = "Offsides"
+        BallPossession   StatsType = "Ball Possession"
+        YellowCards      StatsType = "Yellow Cards"
+        RedCards         StatsType = "Red Cards"
+        GoalkeeperSaves  StatsType = "Goalkeeper Saves"
+        TotalPasses      StatsType = "Total passes"
+        PassesAccurate   StatsType = "Passes accurate"
+        PassesPercentage StatsType = "Passes %"
+)
+
+func (st StatsType) IsPercentage() bool <span class="cov0" title="0">{
+        return st == BallPossession || st == PassesPercentage
+}</span>
+</pre>
+		
+		<pre class="file" id="file3" style="display: none">package parser
+
+import (
+        "github.com/syurchen93/api-football-client/response/fixtures"
+        "strconv"
+        "strings"
+)
+
+func ParseFormationStringIntoMap(formation string) map[string]interface{} <span class="cov8" title="1">{
+        formationMap := make(map[string]interface{})
+        formationParts := strings.Split(formation, "-")
+        formationInts := make([]int, len(formationParts))
+        for i, part := range formationParts </span><span class="cov8" title="1">{
+                formationInts[i], _ = strconv.Atoi(part)
+        }</span>
+
+        <span class="cov8" title="1">formationMap[string(fixtures.LineupPositionDefender)] = formationInts[0]
+        last := len(formationParts) - 1
+        formationMap[string(fixtures.LineupPositionForward)] = formationInts[last]
+
+        var midfielderCount int
+        switch len(formationInts) </span>{
+        case 3:<span class="cov8" title="1">
+                midfielderCount = formationInts[1]</span>
+        case 4:<span class="cov8" title="1">
+                if formationInts[1] == 2 &amp;&amp; formationInts[2] == 3 </span><span class="cov8" title="1">{
+                        // edge case for 4-2-3-1
+                        formationMap[string(fixtures.LineupPositionDefensiveMidfielder)] = 2
+                        formationMap[string(fixtures.LineupPositionAttackingMidfielder)] = 3
+                }</span> else<span class="cov8" title="1"> if formationParts[1] &gt;= formationParts[2] </span><span class="cov8" title="1">{
+                        midfielderCount = formationInts[1]
+                        formationMap[string(fixtures.LineupPositionAttackingMidfielder)] = formationInts[2]
+                }</span> else<span class="cov0" title="0"> {
+                        midfielderCount = formationInts[2]
+                        formationMap[string(fixtures.LineupPositionDefensiveMidfielder)] = formationInts[1]
+                }</span>
+        case 5:<span class="cov0" title="0">
+                midfielderCount = formationInts[2]
+                formationMap[string(fixtures.LineupPositionDefensiveMidfielder)] = formationInts[1]
+                formationMap[string(fixtures.LineupPositionAttackingMidfielder)] = formationInts[3]</span>
+        }
+        <span class="cov8" title="1">if midfielderCount &gt; 0 </span><span class="cov8" title="1">{
+                formationMap[string(fixtures.LineupPositionMidfielder)] = midfielderCount
+        }</span>
+        <span class="cov8" title="1">formationMap["original"] = formation
+
+        return formationMap</span>
+}
+</pre>
+		
+		<pre class="file" id="file4" style="display: none">package fixture
+
+import (
+        "github.com/syurchen93/api-football-client/common"
+        "github.com/syurchen93/api-football-client/response"
+        "github.com/syurchen93/api-football-client/response/fixtures"
+)
+
+type Event struct {
+        FixtureID int              `mapstructure:"fixture" validate:"required"`
+        TeamID    int              `mapstructure:"team,omitempty"`
+        PlayerID  int              `mapstructure:"player,omitempty"`
+        Type      common.EventType `mapstructure:"type,omitempty"`
+}
+
+func (e Event) GetEndpoint() string <span class="cov8" title="1">{
+        return "fixtures/events"
+}</span>
+
+func (e Event) GetResponseStruct() response.ResponseInterface <span class="cov8" title="1">{
+        return fixtures.Event{}
+}</span>
+</pre>
+		
+		<pre class="file" id="file5" style="display: none">package fixture
+
+import (
+        "github.com/syurchen93/api-football-client/common"
+        "github.com/syurchen93/api-football-client/response"
+        "github.com/syurchen93/api-football-client/response/fixtures"
+        "time"
+)
+
+type Fixture struct {
+        ID       int                    `mapstructure:"id,omitempty"`
+        IDs      []int                  `mapstructure:"ids,omitempty" validate:"omitempty,max=20"`
+        Live     string                 `mapstructure:"live,omitempty" validate:"omitempty,oneof=all id-id"`
+        Date     time.Time              `mapstructure:"date,omitempty"`
+        League   int                    `mapstructure:"league,omitempty"`
+        Season   int                    `mapstructure:"season,omitempty" validate:"omitempty,gte=1000,lte=9999"`
+        Team     int                    `mapstructure:"team,omitempty"`
+        Last     int                    `mapstructure:"last,omitempty" validate:"omitempty,max=99"`
+        Next     int                    `mapstructure:"next,omitempty" validate:"omitempty,max=99"`
+        From     time.Time              `mapstructure:"from,omitempty"`
+        To       time.Time              `mapstructure:"to,omitempty"`
+        Round    string                 `mapstructure:"round,omitempty"`
+        Statuses []common.FixtureStatus `mapstructure:"status,omitempty"`
+        Venue    int                    `mapstructure:"venue,omitempty"`
+        Timezone string                 `mapstructure:"timezone,omitempty"`
+}
+
+func (f Fixture) GetEndpoint() string <span class="cov8" title="1">{
+        return "fixtures"
+}</span>
+
+func (f Fixture) GetResponseStruct() response.ResponseInterface <span class="cov8" title="1">{
+        return fixtures.Fixture{}
+}</span>
+</pre>
+		
+		<pre class="file" id="file6" style="display: none">package fixture
+
+import (
+        "github.com/syurchen93/api-football-client/common"
+        "github.com/syurchen93/api-football-client/response"
+        "github.com/syurchen93/api-football-client/response/fixtures"
+        "time"
+)
+
+type HeadToHead struct {
+        H2H      []int                  `mapstructure:"h2h" validate:"required,len=2"`
+        Date     time.Time              `mapstructure:"date,omitempty"`
+        League   int                    `mapstructure:"league,omitempty"`
+        Season   int                    `mapstructure:"season,omitempty" validate:"omitempty,gte=1000,lte=9999"`
+        Last     int                    `mapstructure:"last,omitempty"`
+        Next     int                    `mapstructure:"next,omitempty"`
+        From     time.Time              `mapstructure:"from,omitempty"`
+        To       time.Time              `mapstructure:"to,omitempty"`
+        Statuses []common.FixtureStatus `mapstructure:"status,omitempty"`
+        Venue    int                    `mapstructure:"venue,omitempty"`
+        Timezone string                 `mapstructure:"timezone,omitempty"`
+}
+
+func (h2h HeadToHead) GetEndpoint() string <span class="cov8" title="1">{
+        return "fixtures/headtohead"
+}</span>
+
+func (h2h HeadToHead) GetResponseStruct() response.ResponseInterface <span class="cov8" title="1">{
+        return fixtures.HeadToHead{}
+}</span>
+</pre>
+		
+		<pre class="file" id="file7" style="display: none">package fixture
+
+import (
+        "github.com/syurchen93/api-football-client/response"
+        "github.com/syurchen93/api-football-client/response/fixtures"
+)
+
+type Lineup struct {
+        FixtureID int        `mapstructure:"fixture" validate:"required"`
+        TeamID    int        `mapstructure:"team,omitempty"`
+        PlayerID  int        `mapstructure:"player,omitempty"`
+        Type      LineupType `mapstructure:"type,omitempty"`
+}
+
+type LineupType string
+
+const (
+        StartingXI  LineupType = "startxi"
+        Substitutes LineupType = "substitutes"
+        Formation   LineupType = "formation"
+        Coach       LineupType = "coach"
+)
+
+func (l Lineup) GetEndpoint() string <span class="cov8" title="1">{
+        return "fixtures/lineups"
+}</span>
+
+func (l Lineup) GetResponseStruct() response.ResponseInterface <span class="cov8" title="1">{
+        return fixtures.Lineup{}
+}</span>
+</pre>
+		
+		<pre class="file" id="file8" style="display: none">package fixture
+
+import (
+        "github.com/syurchen93/api-football-client/response"
+        "github.com/syurchen93/api-football-client/response/fixtures"
+)
+
+type Predictions struct {
+        FixtureID int `mapstructure:"fixture" validate:"required"`
+}
+
+func (r Predictions) GetEndpoint() string <span class="cov8" title="1">{
+        return "predictions"
+}</span>
+
+func (r Predictions) GetResponseStruct() response.ResponseInterface <span class="cov8" title="1">{
+        return fixtures.Predictions{}
+}</span>
+</pre>
+		
+		<pre class="file" id="file9" style="display: none">package fixture
+
+import (
+        "github.com/syurchen93/api-football-client/response"
+        "github.com/syurchen93/api-football-client/response/fixtures"
+)
+
+type Round struct {
+        League  int  `mapstructure:"league" validate:"required"`
+        Season  int  `mapstructure:"season" validate:"required,gte=1000,lte=9999"`
+        Current bool `mapstructure:"current"`
+}
+
+func (r Round) GetEndpoint() string <span class="cov8" title="1">{
+        return "fixtures/rounds"
+}</span>
+
+func (r Round) GetResponseStruct() response.ResponseInterface <span class="cov8" title="1">{
+        return fixtures.Round{}
+}</span>
+</pre>
+		
+		<pre class="file" id="file10" style="display: none">package fixture
+
+import (
+        "github.com/syurchen93/api-football-client/common"
+        "github.com/syurchen93/api-football-client/response"
+        "github.com/syurchen93/api-football-client/response/fixtures"
+)
+
+type TeamStatistics struct {
+        FixtureID int `mapstructure:"fixture" validate:"required"`
+        // Team id is required even though documentation says it's optional
+        TeamID int              `mapstructure:"team" validate:"required"`
+        Type   common.StatsType `mapstructure:"type"`
+}
+
+type PlayerStatistics struct {
+        FixtureID int `mapstructure:"fixture" validate:"required"`
+        // Team id is required even though documentation says it's optional
+        TeamID int `mapstructure:"team,omitempty"`
+}
+
+func (ts TeamStatistics) GetEndpoint() string <span class="cov8" title="1">{
+        return "fixtures/statistics"
+}</span>
+
+func (ts TeamStatistics) GetResponseStruct() response.ResponseInterface <span class="cov8" title="1">{
+        return fixtures.TeamStatistics{}
+}</span>
+
+func (ps PlayerStatistics) GetEndpoint() string <span class="cov8" title="1">{
+        return "fixtures/players"
+}</span>
+
+func (ps PlayerStatistics) GetResponseStruct() response.ResponseInterface <span class="cov8" title="1">{
+        return fixtures.PlayerStatistics{}
+}</span>
+</pre>
+		
+		<pre class="file" id="file11" style="display: none">package league
+
+import (
+        "github.com/syurchen93/api-football-client/response"
+        "github.com/syurchen93/api-football-client/response/leagues"
+)
+
+type Country struct {
+        Name   string `mapstructure:"name,omitempty"`
+        Code   string `validate:"omitempty,len=2" mapstructure:"code,omitempty"`
+        Search string `validate:"omitempty,len=3" mapstructure:"search,omitempty"`
+}
+
+func (c Country) GetEndpoint() string <span class="cov8" title="1">{
+        return "countries"
+}</span>
+
+func (c Country) GetResponseStruct() response.ResponseInterface <span class="cov8" title="1">{
+        return leagues.Country{}
+}</span>
+</pre>
+		
+		<pre class="file" id="file12" style="display: none">package league
+
+import (
+        "github.com/syurchen93/api-football-client/response"
+        "github.com/syurchen93/api-football-client/response/leagues"
+)
+
+type League struct {
+        ID          int    `mapstructure:"id,omitempty"`
+        Name        string `mapstructure:"name,omitempty"`
+        CountryName string `mapstructure:"country,omitempty"`
+        CountryCode string `mapstructure:"code,omitempty" validate:"omitempty,len=2"`
+        Season      int    `mapstructure:"season,omitempty" validate:"omitempty,gte=1000,lte=9999"`
+        Team        int    `mapstructure:"team,omitempty"`
+        Type        string `mapstructure:"type,omitempty" validate:"omitempty,oneof=league cup"`
+        Current     bool   `mapstructure:"current,omitempty" validate:"omitempty"`
+        Search      string `mapstructure:"search,omitempty" validate:"omitempty,min=3"`
+        Last        int    `mapstructure:"last,omitempty" validate:"omitempty,max=99"`
+}
+
+func (l League) GetEndpoint() string <span class="cov8" title="1">{
+        return "leagues"
+}</span>
+
+func (l League) GetResponseStruct() response.ResponseInterface <span class="cov8" title="1">{
+        return leagues.LeagueData{}
+}</span>
+</pre>
+		
+		<pre class="file" id="file13" style="display: none">package league
+
+import (
+        "github.com/syurchen93/api-football-client/response"
+        "github.com/syurchen93/api-football-client/response/leagues"
+)
+
+type Season struct {
+}
+
+func (s Season) GetEndpoint() string <span class="cov8" title="1">{
+        return "leagues/seasons"
+}</span>
+
+func (s Season) GetResponseStruct() response.ResponseInterface <span class="cov8" title="1">{
+        return leagues.SeasonYear{}
+}</span>
+</pre>
+		
+		<pre class="file" id="file14" style="display: none">package misc
+
+import (
+        "github.com/syurchen93/api-football-client/response"
+        "github.com/syurchen93/api-football-client/response/misc"
+)
+
+type Coach struct {
+        ID     int    `mapstructure:"id,omitempty"`
+        TeamID int    `mapstructure:"team,omitempty"`
+        Search string `mapstructure:"search,omitempty" validate:"omitempty,min=3"`
+}
+
+func (c Coach) GetEndpoint() string <span class="cov8" title="1">{
+        return "coachs"
+}</span>
+
+func (c Coach) GetResponseStruct() response.ResponseInterface <span class="cov8" title="1">{
+        return misc.Coach{}
+}</span>
+</pre>
+		
+		<pre class="file" id="file15" style="display: none">package misc
+
+import (
+        "github.com/syurchen93/api-football-client/response"
+        "github.com/syurchen93/api-football-client/response/misc"
+        "time"
+)
+
+type Injuries struct {
+        LeagueID  int       `mapstructure:"league,omitempty" validate:"omitempty"`
+        Season    int       `mapstructure:"season,omitempty" validate:"omitempty,gte=1000,lte=9999"`
+        FixtureID int       `mapstructure:"fixture,omitempty" validate:"omitempty"`
+        TeamID    int       `mapstructure:"team,omitempty" validate:"omitempty"`
+        PlayerID  int       `mapstructure:"player,omitempty" validate:"omitempty"`
+        Date      time.Time `mapstructure:"date,omitempty" validate:"omitempty"`
+        Timezone  string    `mapstructure:"timezone,omitempty" validate:"omitempty"`
+}
+
+func (i Injuries) GetEndpoint() string <span class="cov8" title="1">{
+        return "injuries"
+}</span>
+
+func (i Injuries) GetResponseStruct() response.ResponseInterface <span class="cov8" title="1">{
+        return misc.InjuryInfo{}
+}</span>
+</pre>
+		
+		<pre class="file" id="file16" style="display: none">package misc
+
+import (
+        "github.com/syurchen93/api-football-client/response"
+        "github.com/syurchen93/api-football-client/response/misc"
+)
+
+type Sideilined struct {
+        PlayerID int `mapstructure:"player,omitempty" validate:"required_without=CoachID,excluded_with=CoachID"`
+        CoachID  int `mapstructure:"coach,omitempty" validate:"required_without=PlayerID,excluded_with=PlayerID"`
+}
+
+func (s Sideilined) GetEndpoint() string <span class="cov8" title="1">{
+        return "sidelined"
+}</span>
+
+func (s Sideilined) GetResponseStruct() response.ResponseInterface <span class="cov8" title="1">{
+        return misc.SidelinedEntry{}
+}</span>
+</pre>
+		
+		<pre class="file" id="file17" style="display: none">package misc
+
+import (
+        "github.com/syurchen93/api-football-client/response"
+        "github.com/syurchen93/api-football-client/response/misc"
+)
+
+type Timezone struct{}
+
+func (t Timezone) GetEndpoint() string <span class="cov8" title="1">{
+        return "timezone"
+}</span>
+
+func (t Timezone) GetResponseStruct() response.ResponseInterface <span class="cov8" title="1">{
+        return misc.Timezone{}
+}</span>
+</pre>
+		
+		<pre class="file" id="file18" style="display: none">package misc
+
+import (
+        "github.com/syurchen93/api-football-client/response"
+        "github.com/syurchen93/api-football-client/response/misc"
+)
+
+type Transfer struct {
+        PlayerID int `mapstructure:"player,omitempty"`
+        TeamID   int `mapstructure:"team,omitempty"`
+}
+
+func (t Transfer) GetEndpoint() string <span class="cov8" title="1">{
+        return "transfers"
+}</span>
+
+func (t Transfer) GetResponseStruct() response.ResponseInterface <span class="cov8" title="1">{
+        return misc.Transfer{}
+}</span>
+</pre>
+		
+		<pre class="file" id="file19" style="display: none">package misc
+
+import (
+        "github.com/syurchen93/api-football-client/response"
+        "github.com/syurchen93/api-football-client/response/misc"
+)
+
+type Trophies struct {
+        PlayerID int `mapstructure:"player,omitempty" validate:"required_without=CoachID,excluded_with=CoachID"`
+        CoachID  int `mapstructure:"coach,omitempty" validate:"required_without=PlayerID,excluded_with=PlayerID"`
+}
+
+func (p Trophies) GetEndpoint() string <span class="cov8" title="1">{
+        return "trophies"
+}</span>
+
+func (p Trophies) GetResponseStruct() response.ResponseInterface <span class="cov8" title="1">{
+        return misc.Trophy{}
+}</span>
+</pre>
+		
+		<pre class="file" id="file20" style="display: none">package misc
+
+import (
+        "github.com/syurchen93/api-football-client/response"
+        "github.com/syurchen93/api-football-client/response/misc"
+)
+
+type Venue struct {
+        ID      int    `mapstructure:"id,omitempty"`
+        Name    string `mapstructure:"name,omitempty"`
+        City    string `mapstructure:"city,omitempty"`
+        Country string `mapstructure:"country,omitempty"`
+        Search  string `mapstructure:"search,omitempty" validate:"min=3,omitempty"`
+}
+
+func (v Venue) GetEndpoint() string <span class="cov8" title="1">{
+        return "venues"
+}</span>
+
+func (v Venue) GetResponseStruct() response.ResponseInterface <span class="cov8" title="1">{
+        return misc.Venue{}
+}</span>
+</pre>
+		
+		<pre class="file" id="file21" style="display: none">package player
+
+import (
+        "github.com/syurchen93/api-football-client/response"
+        "github.com/syurchen93/api-football-client/response/players"
+)
+
+type PlayerInfo struct {
+        ID       int `mapstructure:"id,omitempty"`
+        TeamID   int `mapstructure:"team,omitempty"`
+        LeagueID int `mapstructure:"league,omitempty"`
+        // Requires the fields Id, League or Team
+        Season int `mapstructure:"season,omitempty" validate:"omitempty,gte=1000,lte=9999"`
+        // Requires the fields League or Team
+        Search string `mapstructure:"search,omitempty" validate:"omitempty,min=4"`
+        Page   int    `mapstructure:"page,omitempty"`
+}
+
+func (p PlayerInfo) GetEndpoint() string <span class="cov8" title="1">{
+        return "players"
+}</span>
+
+func (p PlayerInfo) GetResponseStruct() response.ResponseInterface <span class="cov8" title="1">{
+        return players.PlayerInfo{}
+}</span>
+</pre>
+		
+		<pre class="file" id="file22" style="display: none">package player
+
+import (
+        "github.com/syurchen93/api-football-client/response"
+        "github.com/syurchen93/api-football-client/response/leagues"
+)
+
+type PlayerSeason struct {
+        PlayerID int `mapstructure:"player,omitempty"`
+}
+
+func (s PlayerSeason) GetEndpoint() string <span class="cov8" title="1">{
+        return "players/seasons"
+}</span>
+
+func (s PlayerSeason) GetResponseStruct() response.ResponseInterface <span class="cov8" title="1">{
+        return leagues.SeasonYear{}
+}</span>
+</pre>
+		
+		<pre class="file" id="file23" style="display: none">package player
+
+import (
+        "github.com/syurchen93/api-football-client/response"
+        "github.com/syurchen93/api-football-client/response/players"
+)
+
+type Squad struct {
+        TeamID   int `mapstructure:"team,omitempty"`
+        PlayerID int `mapstructure:"player,omitempty"`
+}
+
+func (s Squad) GetEndpoint() string <span class="cov8" title="1">{
+        return "players/squads"
+}</span>
+
+func (s Squad) GetResponseStruct() response.ResponseInterface <span class="cov8" title="1">{
+        return players.Squad{}
+}</span>
+</pre>
+		
+		<pre class="file" id="file24" style="display: none">package player
+
+import (
+        "github.com/syurchen93/api-football-client/response"
+        "github.com/syurchen93/api-football-client/response/players"
+)
+
+type TopAssists struct {
+        LeagueID int `mapstructure:"league" validate:"required"`
+        Season   int `mapstructure:"season" validate:"required,gte=1000,lte=9999"`
+}
+
+func (ta TopAssists) GetEndpoint() string <span class="cov8" title="1">{
+        return "players/topassists"
+}</span>
+
+func (ta TopAssists) GetResponseStruct() response.ResponseInterface <span class="cov8" title="1">{
+        return players.PlayerInfo{}
+}</span>
+</pre>
+		
+		<pre class="file" id="file25" style="display: none">package player
+
+import (
+        "github.com/syurchen93/api-football-client/response"
+        "github.com/syurchen93/api-football-client/response/players"
+)
+
+type TopRedCards struct {
+        LeagueID int `mapstructure:"league" validate:"required"`
+        Season   int `mapstructure:"season" validate:"required,gte=1000,lte=9999"`
+}
+
+func (trc TopRedCards) GetEndpoint() string <span class="cov8" title="1">{
+        return "players/topredcards"
+}</span>
+
+func (trc TopRedCards) GetResponseStruct() response.ResponseInterface <span class="cov8" title="1">{
+        return players.PlayerInfo{}
+}</span>
+</pre>
+		
+		<pre class="file" id="file26" style="display: none">package player
+
+import (
+        "github.com/syurchen93/api-football-client/response"
+        "github.com/syurchen93/api-football-client/response/players"
+)
+
+type TopScorer struct {
+        LeagueID int `mapstructure:"league" validate:"required"`
+        Season   int `mapstructure:"season" validate:"required,gte=1000,lte=9999"`
+}
+
+func (p TopScorer) GetEndpoint() string <span class="cov8" title="1">{
+        return "players/topscorers"
+}</span>
+
+func (p TopScorer) GetResponseStruct() response.ResponseInterface <span class="cov8" title="1">{
+        return players.PlayerInfo{}
+}</span>
+</pre>
+		
+		<pre class="file" id="file27" style="display: none">package player
+
+import (
+        "github.com/syurchen93/api-football-client/response"
+        "github.com/syurchen93/api-football-client/response/players"
+)
+
+type TopYellowCards struct {
+        LeagueID int `mapstructure:"league" validate:"required"`
+        Season   int `mapstructure:"season" validate:"required,gte=1000,lte=9999"`
+}
+
+func (tyc TopYellowCards) GetEndpoint() string <span class="cov8" title="1">{
+        return "players/topyellowcards"
+}</span>
+
+func (tyc TopYellowCards) GetResponseStruct() response.ResponseInterface <span class="cov8" title="1">{
+        return players.PlayerInfo{}
+}</span>
+</pre>
+		
+		<pre class="file" id="file28" style="display: none">package standings
+
+import (
+        "github.com/syurchen93/api-football-client/response"
+        "github.com/syurchen93/api-football-client/response/standings"
+)
+
+type Standings struct {
+        League int `mapstructure:"league,omitempty"`
+        Season int `mapstructure:"season" validate:"required,gte=1000,lte=9999"`
+        Team   int `mapstructure:"team,omitempty"`
+}
+
+func (s Standings) GetEndpoint() string <span class="cov8" title="1">{
+        return "standings"
+}</span>
+
+func (s Standings) GetResponseStruct() response.ResponseInterface <span class="cov8" title="1">{
+        return standings.Standings{}
+}</span>
+</pre>
+		
+		<pre class="file" id="file29" style="display: none">package team
+
+import (
+        "github.com/syurchen93/api-football-client/response"
+        "github.com/syurchen93/api-football-client/response/leagues"
+)
+
+type Country struct {
+}
+
+func (c Country) GetEndpoint() string <span class="cov8" title="1">{
+        return "teams/countries"
+}</span>
+
+func (c Country) GetResponseStruct() response.ResponseInterface <span class="cov8" title="1">{
+        return leagues.Country{}
+}</span>
+</pre>
+		
+		<pre class="file" id="file30" style="display: none">package team
+
+import (
+        "github.com/syurchen93/api-football-client/response"
+        "github.com/syurchen93/api-football-client/response/team"
+)
+
+type Team struct {
+        ID          int    `mapstructure:"id,omitempty" validate:"omitempty"`
+        Name        string `mapstructure:"name,omitempty" validate:"omitempty"`
+        League      int    `mapstructure:"league,omitempty" validate:"omitempty"`
+        Season      int    `mapstructure:"season,omitempty" validate:"omitempty,gte=1000,lte=9999"`
+        Country     string `mapstructure:"country,omitempty" validate:"omitempty"`
+        CountryCode string `mapstructure:"code,omitempty" validate:"omitempty,len=3"`
+        Venue       int    `mapstructure:"venue,omitempty" validate:"omitempty"`
+        Search      string `mapstructure:"search,omitempty" validate:"omitempty,min=3"`
+}
+
+func (t Team) GetEndpoint() string <span class="cov8" title="1">{
+        return "teams"
+}</span>
+
+func (t Team) GetResponseStruct() response.ResponseInterface <span class="cov8" title="1">{
+        return team.Information{}
+}</span>
+</pre>
+		
+		<pre class="file" id="file31" style="display: none">package team
+
+import (
+        "github.com/syurchen93/api-football-client/response"
+        "github.com/syurchen93/api-football-client/response/leagues"
+)
+
+type TeamSeason struct {
+        Team int `mapstructure:"team" validate:"required"`
+}
+
+func (s TeamSeason) GetEndpoint() string <span class="cov8" title="1">{
+        return "teams/seasons"
+}</span>
+
+func (s TeamSeason) GetResponseStruct() response.ResponseInterface <span class="cov8" title="1">{
+        return leagues.SeasonYear{}
+}</span>
+</pre>
+		
+		<pre class="file" id="file32" style="display: none">package team
+
+import (
+        "github.com/syurchen93/api-football-client/response"
+        "github.com/syurchen93/api-football-client/response/team"
+        "time"
+)
+
+type Statistics struct {
+        League    int       `mapstructure:"league" validate:"required"`
+        Season    int       `mapstructure:"season" validate:"required,gte=1000,lte=9999"`
+        Team      int       `mapstructure:"team" validate:"required"`
+        LimitDate time.Time `mapstructure:"date,omitempty" validate:"omitempty"`
+}
+
+func (s Statistics) GetEndpoint() string <span class="cov8" title="1">{
+        return "teams/statistics"
+}</span>
+
+func (s Statistics) GetResponseStruct() response.ResponseInterface <span class="cov8" title="1">{
+        return team.Statistics{}
+}</span>
+</pre>
+		
+		<pre class="file" id="file33" style="display: none">package fixtures
+
+import (
+        "github.com/syurchen93/api-football-client/common"
+)
+
+type Event struct {
+        Time     Time                    `json:"time"`
+        Team     Team                    `json:"team"`
+        Player   Player                  `json:"player"`
+        Assist   Player                  `json:"assist"`
+        Type     common.EventType        `json:"type"`
+        Detail   common.EventTypeDetails `json:"detail"`
+        Comments string                  `json:"comments"`
+}
+
+type Time struct {
+        Elapsed int `json:"elapsed"`
+        Extra   int `json:"extra"`
+}
+
+type Player struct {
+        ID    int    `json:"id"`
+        Name  string `json:"name"`
+        Photo string `mapstructure:"omitempty" json:"photo,omitempty"`
+}
+
+func (e Event) IsPenaltyShootout() bool <span class="cov0" title="0">{
+        return e.Comments == common.CommentPenaltyShootout
+}</span>
+
+func (e Event) IsFoul() bool <span class="cov0" title="0">{
+        return e.Comments == common.CommentFoul
+}</span>
+</pre>
+		
+		</div>
+	</body>
+	<script>
+	(function() {
+		var files = document.getElementById('files');
+		var visible;
+		files.addEventListener('change', onChange, false);
+		function select(part) {
+			if (visible)
+				visible.style.display = 'none';
+			visible = document.getElementById(part);
+			if (!visible)
+				return;
+			files.value = part;
+			visible.style.display = 'block';
+			location.hash = part;
+		}
+		function onChange() {
+			select(files.value);
+			window.scrollTo(0, 0);
+		}
+		if (location.hash != "") {
+			select(location.hash.substr(1));
+		}
+		if (!visible) {
+			select("file0");
+		}
+	})();
+	</script>
+</html>
